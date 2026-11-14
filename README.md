@@ -38,6 +38,7 @@ Accept Bitcoin, Ethereum, USDT, USDC, Solana, Litecoin, Monero, Zcash and more o
    - **EVM**: one `0x` address for ETH, USDT and USDC on Ethereum, BNB Chain, Polygon, Arbitrum, Base, Optimism and Avalanche.
    - **Bitcoin, Litecoin, Bitcoin Cash, Dogecoin, Solana, Tron (TRX and USDT TRC20)**.
    - **Monero, Zcash and TON** (hosted page).
+   - **XRP Ledger**: `r…`, `r…?dt=TAG` with a destination tag, or an X-address.
 
    Use wallets only you control: Trust Wallet, Exodus, Phantom, Cake Wallet, or a hardware wallet. **Never use exchange deposit addresses.**
 2. **Download** [FOSSBilling-Crypto-Payment-Gateway-main.zip](https://github.com/paygate-to/FOSSBilling-Crypto-Payment-Gateway/archive/refs/heads/main.zip) and unzip it.
@@ -59,7 +60,7 @@ Accept Bitcoin, Ethereum, USDT, USDC, Solana, Litecoin, Monero, Zcash and more o
    | Payment Gateway Title | The name clients see, e.g. "Crypto (Bitcoin, USDT, Solana…)" |
    | Checkout | **Hosted multi-coin page** (recommended) or **Address and QR code on the invoice page** |
    | Network wallets | Your wallet for each network you accept. Leave a network empty to not accept it. |
-   | Coins on the invoice page | Optional, for the invoice page: coin ids such as `btc, erc20_usdt, trc20_usdt, sol_sol` ([all coin ids](https://api.paygate.to/crypto/info.php)). Leave empty for the common coins of the networks you filled in. |
+   | Coins on the invoice page | Optional, for the invoice page: coin ids such as `btc, erc20_usdt, trc20_usdt, sol_sol, xrp` ([all coin ids](https://api.paygate.to/crypto/info.php)). Leave empty for the common coins of the networks you filled in. |
    | Network fee | Who pays the estimated blockchain fee: you (default) or the client |
    | Underpayment tolerance | Payments within this margin pay the invoice. Default 2%. |
    | Confirmations (invoice page) | Blockchain confirmations before the invoice is paid. Default 1. |
