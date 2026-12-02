@@ -17,7 +17,7 @@ Accept Bitcoin, Ethereum, USDT, USDC, Solana, Litecoin, Monero, Zcash and more o
   - every callback URL is signed with your installation's secret;
   - repeated confirmations are ignored;
   - the payout must go to your wallets, and the coin and the amount are checked before an invoice is paid.
-- Works with your own checkout domain and a free dedicated API endpoint ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)).
+- Requires a free dedicated API endpoint, plus your own checkout domain for the hosted page ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
 - Fees: **1% + blockchain fees**.
 
 📘 **Step-by-step guide:** [https://paygate.to/crypto-payment-gateway-no-kyc-instant-payouts/fossbilling/](https://paygate.to/crypto-payment-gateway-no-kyc-instant-payouts/fossbilling/)
@@ -60,12 +60,13 @@ Accept Bitcoin, Ethereum, USDT, USDC, Solana, Litecoin, Monero, Zcash and more o
    | Payment Gateway Title | The name clients see, e.g. "Crypto (Bitcoin, USDT, Solana…)" |
    | Checkout | **Hosted multi-coin page** (recommended) or **Address and QR code on the invoice page** |
    | Network wallets | Your wallet for each network you accept. Leave a network empty to not accept it. |
-   | Coins on the invoice page | Optional, for the invoice page: coin ids such as `btc, erc20_usdt, trc20_usdt, sol_sol, xrp` ([all coin ids](https://api.paygate.to/crypto/info.php)). Leave empty for the common coins of the networks you filled in. |
+   | Coins on the invoice page | Optional, for the invoice page: coin ids such as `btc, erc20_usdt, trc20_usdt, sol_sol, xrp` ([all coin ids](https://paygate.to/docs/crypto-payment-api/#supported-tickers-coins)). Leave empty for the common coins of the networks you filled in. |
    | Network fee | Who pays the estimated blockchain fee: you (default) or the client |
    | Underpayment tolerance | Payments within this margin pay the invoice. Default 2%. |
    | Confirmations (invoice page) | Blockchain confirmations before the invoice is paid. Default 1. |
-   | Dedicated API endpoint | Optional: your free endpoint, e.g. `api-yourshop-1a2b3c.paygate.to` |
-   | Checkout domain, colour, logo URL | Optional white-label settings for the hosted page |
+   | Dedicated API endpoint | Required: your free endpoint, e.g. `api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`, or your own API domain |
+   | Checkout domain | Required for the hosted page: your own checkout domain, e.g. `checkout.yourdomain.com` |
+   | Colour, logo URL | Optional white-label settings for the hosted page |
 
    Then switch on **Enabled** and **Allow One Time Payments**, and click **Update Gateway** (**Update** on FOSSBilling 0.7).
 6. **Test with an invoice.** The client chooses the crypto payment method and then either:

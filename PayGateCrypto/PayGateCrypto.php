@@ -108,7 +108,7 @@ class Payment_Adapter_PayGateCrypto extends Payment_AdapterAbstract implements F
                 'coins' => [
                     'text', [
                         'label' => 'Coins on the invoice page (optional)',
-                        'description' => 'Comma-separated coin ids for "Address and QR code on the invoice page", for example `btc, erc20_usdt, trc20_usdt, sol_sol`. Leave empty for the common coins of the networks you filled in. [Coin ids](https://api.paygate.to/crypto/info.php)',
+                        'description' => 'Comma-separated coin ids for "Address and QR code on the invoice page", for example `btc, erc20_usdt, trc20_usdt, sol_sol`. Leave empty for the common coins of the networks you filled in. [Coin ids](https://paygate.to/docs/crypto-payment-api/#supported-tickers-coins)',
                     ],
                 ],
                 'add_fees' => [
@@ -134,14 +134,14 @@ class Payment_Adapter_PayGateCrypto extends Payment_AdapterAbstract implements F
                 ],
                 'api_domain' => [
                     'text', [
-                        'label' => 'Dedicated API endpoint (optional)',
-                        'description' => 'Your free DDoS-protected endpoint, for example api-yourshop-1a2b3c.paygate.to. Leave empty to use api.paygate.to. [Get one](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint)',
+                        'label' => 'Dedicated API endpoint (required)',
+                        'description' => 'Your free DDoS-protected endpoint, for example api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to, or your own API domain. The shared api.paygate.to is no longer accepted. [Get one](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint)',
                     ],
                 ],
                 'checkout_domain' => [
                     'text', [
-                        'label' => 'Checkout domain (optional)',
-                        'description' => 'Your white-label checkout domain for the hosted page. Leave empty to use checkout.paygate.to.',
+                        'label' => 'Checkout domain (required for the hosted page)',
+                        'description' => 'Your own white-label checkout domain for the hosted page, for example checkout.yourdomain.com. PayGate addresses such as checkout.paygate.to are no longer accepted. [Custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)',
                     ],
                 ],
                 'theme' => [
@@ -169,7 +169,12 @@ class Payment_Adapter_PayGateCrypto extends Payment_AdapterAbstract implements F
             return self::pgError(__trans('This invoice has nothing to pay.'));
         }
 
-        return ($this->config['mode'] ?? 'hosted') === 'onsite'
+        $onsite = ($this->config['mode'] ?? 'hosted') === 'onsite';
+        if ($this->pgApiHost() === '' || (!$onsite && $this->pgCheckoutHost() === '')) {
+            return self::pgError(__trans('This payment method is not set up yet. Please choose another payment method or contact us.'));
+        }
+
+        return $onsite
             ? $this->onsiteHtml($invoiceModel, $total)
             : $this->hostedHtml($invoiceModel, $total);
     }
@@ -466,14 +471,31 @@ class Payment_Adapter_PayGateCrypto extends Payment_AdapterAbstract implements F
     /** Name of the database lock held while a callback is handled. */
     private ?string $pgLockName = null;
 
+    /**
+     * The API endpoint: a dedicated PayGate endpoint (api-….paygate.to) or your own API domain.
+     * The shared api.paygate.to no longer accepts store traffic: '' when not set up.
+     */
     private function pgApiHost(): string
     {
-        return $this->pgHost((string) ($this->config['api_domain'] ?? ''), 'api.paygate.to');
+        $host = $this->pgHost((string) ($this->config['api_domain'] ?? ''), '');
+        if (preg_match('/^api-(?:[a-z0-9]{1,34}-)?[0-9a-f]{24}\.paygate\.to$/', $host)) {
+            return $host;
+        }
+
+        return self::pgIsPayGateHost($host) ? '' : $host;
     }
 
+    /** Your own checkout domain; PayGate addresses such as checkout.paygate.to are not accepted. '' when not set up. */
     private function pgCheckoutHost(): string
     {
-        return $this->pgHost((string) ($this->config['checkout_domain'] ?? ''), 'checkout.paygate.to');
+        $host = $this->pgHost((string) ($this->config['checkout_domain'] ?? ''), '');
+
+        return self::pgIsPayGateHost($host) ? '' : $host;
+    }
+
+    private static function pgIsPayGateHost(string $host): bool
+    {
+        return $host === 'paygate.to' || $host === 'paygate.sbs' || (bool) preg_match('/\.paygate\.(to|sbs)$/', $host);
     }
 
     private function pgHost(string $value, string $default): string
