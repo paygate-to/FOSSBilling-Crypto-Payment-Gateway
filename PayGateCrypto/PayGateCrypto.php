@@ -19,7 +19,7 @@ use Pimple\Container;
 
 class Payment_Adapter_PayGateCrypto extends Payment_AdapterAbstract implements FOSSBilling\InjectionAwareInterface
 {
-    public const MODULE_VERSION = '1.0.1';
+    public const MODULE_VERSION = '1.0.2';
     private const TX_TYPE = 'PayGate.to crypto';
 
     /** How long an invoice-page quote holds: 3 hours to pay, plus 1 hour for blockchain confirmations. */
